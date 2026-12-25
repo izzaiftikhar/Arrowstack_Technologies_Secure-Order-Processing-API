@@ -1,0 +1,82 @@
+
+> secure-order-api@1.0.0 test
+> node --test --test-concurrency=1 tests/*.test.js
+
+TAP version 13
+# (node:3648) [WRN_ERL_DEPRECATED_DEFAULT_EXPORT] DeprecationWarning: The default export of express-rate-limit is deprecated and will be removed in the next major version. Use the named export instead: import { rateLimit } from 'express-rate-limit'. See https://express-rate-limit.github.io/WRN_ERL_DEPRECATED_DEFAULT_EXPORT/ for more information.
+# (Use `node --trace-deprecation ...` to show where the warning was created)
+# Subtest: health check works
+ok 1 - health check works
+  ---
+  duration_ms: 744.633134
+  type: 'test'
+  ...
+# Subtest: authentication: missing, bad token and wrong password give 401
+ok 2 - authentication: missing, bad token and wrong password give 401
+  ---
+  duration_ms: 89.492112
+  type: 'test'
+  ...
+# Subtest: authorization: roles are enforced
+ok 3 - authorization: roles are enforced
+  ---
+  duration_ms: 19.291563
+  type: 'test'
+  ...
+# Subtest: validation returns structured errors
+ok 4 - validation returns structured errors
+  ---
+  duration_ms: 15.440535
+  type: 'test'
+  ...
+# Subtest: duplicate email and SKU give 409
+ok 5 - duplicate email and SKU give 409
+  ---
+  duration_ms: 89.58494
+  type: 'test'
+  ...
+# Subtest: order reduces stock, calculates total, and others cannot read it
+ok 6 - order reduces stock, calculates total, and others cannot read it
+  ---
+  duration_ms: 20.727408
+  type: 'test'
+  ...
+# Subtest: transaction rolls back fully when one item fails
+ok 7 - transaction rolls back fully when one item fails
+  ---
+  duration_ms: 13.389342
+  type: 'test'
+  ...
+# Subtest: same Idempotency-Key does not create a second order
+ok 8 - same Idempotency-Key does not create a second order
+  ---
+  duration_ms: 14.009861
+  type: 'test'
+  ...
+# Subtest: status flow is controlled and cancelling restores stock
+ok 9 - status flow is controlled and cancelling restores stock
+  ---
+  duration_ms: 24.891879
+  type: 'test'
+  ...
+# Subtest: concurrent orders never oversell
+ok 10 - concurrent orders never oversell
+  ---
+  duration_ms: 135.00113
+  type: 'test'
+  ...
+# Subtest: audit log and metrics record activity
+ok 11 - audit log and metrics record activity
+  ---
+  duration_ms: 9.076771
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1547.100094

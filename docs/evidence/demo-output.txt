@@ -1,0 +1,40 @@
+
+## Admin logs in
+POST /api/auth/login -> 200
+{"data":{"token":"(hidden)","role":"admin"}}
+
+## Create product
+POST /api/products -> 201
+{"data":{"id":4,"sku":"DEMO-1798021404852","name":"Demo item","price_cents":999,"stock":3,"active":true,"created_at":"2026-12-23T10:23:24.867Z"}}
+
+## Create customer
+POST /api/customers -> 201
+{"data":{"id":1,"user_id":null,"name":"Demo Customer","email":"demo1798021404875@example.com","phone":null,"address":null,"created_at":"2026-12-23T10:23:24.880Z"}}
+
+## Place order
+POST /api/orders -> 201
+{"data":{"id":1,"customer_id":1,"status":"pending","total_cents":1998,"created_at":"2026-12-23T10:23:24.894Z","items":[{"product_id":4,"quantity":2,"unit_price_cents":999}]}}
+
+## Not enough stock
+POST /api/orders -> 409
+{"error":{"code":"INSUFFICIENT_STOCK","message":"Not enough stock for DEMO-1798021404852","details":[{"productId":4,"requested":2,"available":1}],"requestId":"77d4f894-820a-4e62-8745-730f8aa5ceff"}}
+
+## Invalid input
+POST /api/orders -> 400
+{"error":{"code":"VALIDATION_ERROR","message":"Invalid input","details":[{"field":"items","message":"Too small: expected array to have >=1 items"}],"requestId":"81717479-eb60-4e4a-ba9f-1b39bcb41170"}}
+
+## Mark paid
+PATCH /api/orders/1/status -> 200
+{"data":{"id":1,"customer_id":1,"status":"paid","total_cents":1998,"created_at":"2026-12-23T10:23:24.894Z","items":[{"product_id":4,"quantity":2,"unit_price_cents":999}]}}
+
+## Cancel (stock returns)
+PATCH /api/orders/1/status -> 200
+{"data":{"id":1,"customer_id":1,"status":"cancelled","total_cents":1998,"created_at":"2026-12-23T10:23:24.894Z","items":[{"product_id":4,"quantity":2,"unit_price_cents":999}]}}
+
+## Inventory history
+GET /api/products/4/movements -> 200
+{"data":[{"id":3,"product_id":4,"change":2,"reason":"order cancelled","order_id":1,"user_id":1,"created_at":"2026-12-23T10:23:24.934Z"},{"id":2,"product_id":4,"change":-2,"reason":"order","order_id":1,"user_id":1,"created_at":"2026-12-23T10:23:24.894Z"},{"id":1,"product_id":4,"change":3,"reason":"initial stock","order_id":null,"user_id":1,"created_at":"2026-12-23T10:23:24.867Z"}]}
+
+## Audit log
+GET /api/admin/audit-logs?limit=3 -> 200
+{"data":[{"id":6,"user_id":1,"action":"ORDER_STATUS_CHANGED","entity":"order","entity_id":1,"details":{"to":"cancelled","from":"paid"},"request_id":"9cab7020-cd40-48ea-951c-f28b305fba5f","created_at":"2026-12-23T10:23:24.934Z"},{"id":5,"user_id":1,"action":"ORDER_STATUS_CHANGED","entity":"order","entity_id":1,"details":{"to":"paid","from":"pending"},"request_id":"329dcf0f-b82d-488e-87e9-6116564152
