@@ -12,7 +12,7 @@ Before submitting: run tests, run the demo, check the audit log, then ask the me
 - Login rate limit and metrics live in memory and reset on restart.
 - Schema is one SQL file, not versioned migrations.
 - Payments are not processed. No load testing has been done.
-- Docker Compose file and CI workflow have not been run yet.
+- Docker Compose file has not been run yet.
 
 ## Next steps (production roadmap)
 - Security: HTTPS behind a proxy, secret manager, refresh tokens, least-privilege database user.
